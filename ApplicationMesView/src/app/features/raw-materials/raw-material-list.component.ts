@@ -60,26 +60,4 @@ export class RawMaterialListComponent implements OnInit {
       }
     });
   }
-
-  remove(material: RawMaterial): void {
-    if (!window.confirm(`Disable raw material '${material.partNumber}'?`)) {
-      return;
-    }
-
-    this.busyId.set(material.id);
-    this.error.set(null);
-    this.success.set(null);
-
-    this.rawMaterialService.delete(material.id).subscribe({
-      next: () => {
-        this.success.set(`Raw material '${material.partNumber}' disabled.`);
-        this.busyId.set(null);
-        this.load();
-      },
-      error: (error: unknown) => {
-        this.error.set(extractErrorMessage(error));
-        this.busyId.set(null);
-      }
-    });
-  }
 }

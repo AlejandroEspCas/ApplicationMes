@@ -42,15 +42,15 @@ export class WipFormComponent implements OnInit {
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
-
-  private wipId: number | null = null;
+  readonly wipId = signal<number | null>(null);
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    this.wipId = id ? Number(id) : null;
-    this.isEdit.set(this.wipId !== null);
+    const wipId = id ? Number(id) : null;
+    this.wipId.set(wipId);
+    this.isEdit.set(wipId !== null);
 
-    const wipRequest = this.wipId !== null ? this.wipService.get(this.wipId) : of(null);
+    const wipRequest = wipId !== null ? this.wipService.get(wipId) : of(null);
 
     forkJoin({
       customers: this.customerService.getAll(true),
@@ -89,9 +89,10 @@ export class WipFormComponent implements OnInit {
     this.error.set(null);
 
     const request = this.form.getRawValue();
+    const wipId = this.wipId();
     const action =
-      this.isEdit() && this.wipId !== null
-        ? this.wipService.update(this.wipId, request)
+      this.isEdit() && wipId !== null
+        ? this.wipService.update(wipId, request)
         : this.wipService.create(request);
 
     action.subscribe({

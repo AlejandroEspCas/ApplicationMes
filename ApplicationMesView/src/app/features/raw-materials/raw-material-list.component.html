@@ -75,20 +75,11 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-secondary me-1"
+                  class="btn btn-sm btn-outline-secondary"
                   [disabled]="busyId() === material.id"
                   (click)="toggleEnabled(material)"
                 >
                   {{ material.enabled ? 'Disable' : 'Enable' }}
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-sm btn-outline-danger"
-                  [disabled]="busyId() === material.id || !material.enabled"
-                  (click)="remove(material)"
-                  title="Disable raw material"
-                >
-                  <i class="bi bi-trash"></i>
                 </button>
               </td>
             </tr>

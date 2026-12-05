@@ -1,12 +1,71 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|c:\\users\\alexe\\onedrive\\documents\\fullapplications\\applicationmes\\applicationmesapi\\applicationmesapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|solutionrelative:applicationmesapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|c:\\users\\alexe\\onedrive\\documents\\fullapplications\\applicationmes\\applicationmesapi\\applicationmesapi\\data\\migrations\\20261204193651_alignupdateddatetime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|solutionrelative:applicationmesapi\\data\\migrations\\20261204193651_alignupdateddatetime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|c:\\users\\alexe\\onedrive\\documents\\fullapplications\\applicationmes\\applicationmesapi\\applicationmesapi\\data\\migrations\\mesdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6FB8CC09-6D6D-4D5C-A69F-B5AD20EEB268}|ApplicationMesApi\\ApplicationMesApi.csproj|solutionrelative:applicationmesapi\\data\\migrations\\mesdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Program.cs",
+              "RelativeDocumentMoniker": "ApplicationMesApi\\Program.cs",
+              "ToolTip": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Program.cs",
+              "RelativeToolTip": "ApplicationMesApi\\Program.cs",
+              "ViewState": "AQIAACQAAAAAAAAAAAAuwDYAAABNAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T23:01:49.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "20261204193651_AlignUpdatedDateTime.cs",
+              "DocumentMoniker": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Data\\Migrations\\20261204193651_AlignUpdatedDateTime.cs",
+              "RelativeDocumentMoniker": "ApplicationMesApi\\Data\\Migrations\\20261204193651_AlignUpdatedDateTime.cs",
+              "ToolTip": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Data\\Migrations\\20261204193651_AlignUpdatedDateTime.cs",
+              "RelativeToolTip": "ApplicationMesApi\\Data\\Migrations\\20261204193651_AlignUpdatedDateTime.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAgAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T22:55:13.667Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MesDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Data\\Migrations\\MesDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "ApplicationMesApi\\Data\\Migrations\\MesDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\Data\\Migrations\\MesDbContextModelSnapshot.cs",
+              "RelativeToolTip": "ApplicationMesApi\\Data\\Migrations\\MesDbContextModelSnapshot.cs",
+              "ViewState": "AQIAAA4AAAAAAAAAAAAQwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T22:54:18.156Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

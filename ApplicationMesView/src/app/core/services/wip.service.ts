@@ -29,10 +29,6 @@ export class WipService {
     return this.http.patch<Wip>(`${this.baseUrl}/${id}/enabled`, { enabled });
   }
 
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
-  }
-
   getMaterials(wipId: number): Observable<WipMaterial[]> {
     return this.http.get<WipMaterial[]>(`${this.baseUrl}/${wipId}/materials`);
   }

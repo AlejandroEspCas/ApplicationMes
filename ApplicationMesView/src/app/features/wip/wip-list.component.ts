@@ -56,26 +56,4 @@ export class WipListComponent implements OnInit {
       }
     });
   }
-
-  remove(wip: Wip): void {
-    if (!window.confirm(`Disable WIP '${wip.serialNumber}'?`)) {
-      return;
-    }
-
-    this.busyId.set(wip.id);
-    this.error.set(null);
-    this.success.set(null);
-
-    this.wipService.delete(wip.id).subscribe({
-      next: () => {
-        this.success.set(`WIP '${wip.serialNumber}' disabled.`);
-        this.busyId.set(null);
-        this.load();
-      },
-      error: (error: unknown) => {
-        this.error.set(extractErrorMessage(error));
-        this.busyId.set(null);
-      }
-    });
-  }
 }

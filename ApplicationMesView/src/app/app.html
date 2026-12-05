@@ -1,9 +1,18 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark mb-4 shadow-sm">
   <div class="container-fluid">
-    <a class="navbar-brand fw-semibold" routerLink="/customers">
+    <a class="navbar-brand fw-semibold" routerLink="/">
       <i class="bi bi-gear-wide-connected me-2"></i>Application MES
     </a>
     <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Dashboard</a
+        >
+      </li>
       <li class="nav-item">
         <a class="nav-link" routerLink="/customers" routerLinkActive="active">Customers</a>
       </li>

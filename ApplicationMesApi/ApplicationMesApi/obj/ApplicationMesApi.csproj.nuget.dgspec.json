@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj": {}
+    "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj": {
+    "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
+        "projectUniqueName": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
         "projectName": "ApplicationMesApi",
-        "projectPath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
+        "projectPath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
         "packagesPath": "C:\\Users\\alexe\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\obj\\",
         "projectStyle": "PackageReference",

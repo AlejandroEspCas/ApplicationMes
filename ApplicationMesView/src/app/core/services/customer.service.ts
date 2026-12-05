@@ -32,8 +32,4 @@ export class CustomerService {
   setEnabled(id: number, enabled: boolean): Observable<Customer> {
     return this.http.patch<Customer>(`${this.baseUrl}/${id}/enabled`, { enabled });
   }
-
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
-  }
 }

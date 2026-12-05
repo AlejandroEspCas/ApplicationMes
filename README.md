@@ -4,14 +4,20 @@ A small Manufacturing Execution System demo with:
 
 - **Backend:** ASP.NET Core 8 Web API, EF Core 8, SQL Server 2022, N-Tier layout
   (Controllers → Services → Repositories → DbContext).
-- **Frontend:** Angular 21 standalone components, reactive forms, Bootstrap 5.
+- **Frontend:** Angular 21 standalone components, reactive forms, Bootstrap 5,
+  Chart.js 4.
 - **Database:** `ApplicationMES` on `localhost` with Windows authentication.
 
 ## Features
 
-- Customer CRUD with unique customer code and soft delete (`Enabled`).
-- Raw material CRUD with inventory (`OnHandQty`), unit of measure, and soft delete.
-- WIP CRUD with customer, operation, and status.
+- Home dashboard with KPI cards and interactive Chart.js charts (status, unit
+  of measure, activity, and per-customer breakdowns).
+- Customer CRUD with unique customer code and enable/disable (`Enabled`).
+- Raw material CRUD with inventory (`OnHandQty`), unit of measure, and
+  enable/disable.
+- WIP CRUD with customer, operation, and status, plus enable/disable.
+- List screens expose no delete action. Customers and Raw Materials show
+  **Edit** + **Enable/Disable**; WIP also shows **Manage Materials**.
 - Many-to-many `WIPRawMaterial` junction with `QuantityUsed`.
 - Assign material: validates stock, deducts inventory, and inserts the assignment
   inside a database transaction.
@@ -109,6 +115,108 @@ uses `http://localhost:5017`), point the proxy at it without editing any file:
 $env:MES_API_URL = 'http://localhost:5017'
 npm start
 ```
+
+## User manual
+
+This section describes how to use the application in the browser. For setup and
+launch commands, see [Run the API](#run-the-api) and
+[Run the frontend](#run-the-frontend).
+
+### Dashboard (home)
+
+The dashboard opens at <http://localhost:4200/> and is also available from the
+**Dashboard** navigation item.
+
+- **KPI cards** show totals for Customers, Raw Materials, Work In Progress, and
+  Material Assignments. The small captions show the active/disabled split, the
+  number of out-of-stock materials, and the total quantity consumed.
+- **WIP by status** — doughnut chart of In Process / On Hold / Completed.
+- **Raw materials by unit of measure** — pie chart of EA / KG / M counts.
+- **Enabled vs disabled by catalog** — stacked bar chart comparing Customers,
+  Raw Materials, and WIP.
+- **Records updated in the last 14 days** — line chart of how many records
+  changed each day.
+- **WIPs by customer** — horizontal bar chart of the top customers by WIP count.
+- **Lowest on-hand materials** — table of the five materials with the least
+  stock.
+- **WIP by operation** — polar-area chart of Assembly / Test / Packing.
+
+Use **Refresh** to reload all metrics after making changes elsewhere. The
+timestamp next to the button shows when the data was last loaded. Totals include
+disabled records; the captions call out how many are active.
+
+### Customers
+
+1. Open **Customers** from the navigation bar.
+2. Select **New Customer** and enter a name and a unique customer code.
+3. Select **Edit** (pencil) on a row to change the name or code.
+4. Select **Disable** to deactivate a customer, or **Enable** to reactivate it.
+   Disabled customers stay in the list with a `Disabled` badge.
+
+The customer code must be unique. A duplicate code returns `409 Conflict`.
+
+### Raw materials
+
+1. Open **Raw Materials**.
+2. Select **New Raw Material** and enter the part number, description, on-hand
+   quantity, and unit of measure (`EA`, `KG`, or `M`).
+3. Use **Edit** to update a material, or **Disable/Enable** to change its status.
+4. On-hand quantity cannot be negative and the part number must be unique.
+
+Raw materials that are disabled keep their stock and history, but cannot be
+assigned to a WIP until they are enabled again.
+
+### Work in progress (WIP)
+
+1. Open **WIP**.
+2. Select **New WIP** and enter the serial number, work order, customer, part
+   number, operation, and status.
+3. Use **Edit** to update a WIP or **Disable/Enable** to change its status.
+4. To manage the materials consumed by a WIP, select the **Manage Materials**
+   (boxes) icon on the WIP row, or open **Edit** and use the **Manage Materials**
+   button. Both open the same assignment screen.
+
+Serial numbers must be unique.
+
+### Assign and remove materials
+
+On the **Assign Materials** screen for a WIP:
+
+1. Select an enabled raw material from the list. The available stock is shown.
+2. Enter the quantity used. It must be greater than zero and cannot exceed the
+   current on-hand quantity.
+3. Select **Assign Material**. The stock is deducted and the assignment appears
+   in the **Assigned Materials** table.
+4. Select **Remove** on an assignment to return its quantity to stock and delete
+   the assignment.
+
+The same raw material cannot be assigned to the same WIP twice (`409 Conflict`).
+A disabled WIP or raw material cannot be assigned (`400 Bad Request`). If the
+quantity exceeds the stock, the request is rejected and the stock is unchanged.
+
+### Error messages and auditing
+
+- `400 Bad Request` — a business rule failed (for example, insufficient stock or
+  a disabled record).
+- `404 Not Found` — the record no longer exists.
+- `409 Conflict` — a unique value already exists or the material is already
+  assigned.
+- The browser sends `X-User: SystemAdmin`, and the API stores it in the
+  `Updated By` column of every changed record.
+
+### Example workflow
+
+1. Create a customer (for example, `ACME-001`).
+2. Create a raw material (for example, `RM-1001`, 500 `EA`).
+3. Create a WIP for that customer (`SN-100001`, operation `Assembly`, status
+   `In Process`).
+4. Select the **Manage Materials** (boxes) icon on the WIP row (or open **Edit**
+   → **Manage Materials**) and assign 10 `EA` of `RM-1001`.
+   The material's on-hand quantity becomes 490.
+5. Return to **WIP**, edit the WIP, and move it through `In Process` → `On Hold`
+   → `Completed` as production progresses.
+6. Remove the assignment to return the 10 `EA` to stock when it is no longer
+   needed.
 
 ## Data model
 
@@ -241,11 +349,13 @@ auditing hook and by the stored procedures); `UpdatedBy` is
 
 The API's `DELETE` endpoints set `Enabled = 0` instead of physically deleting
 rows. This keeps FK targets valid (a material used by a WIP can still be
-disabled), preserves history, and keeps unique identifiers reserved. List
-endpoints include disabled rows by default; pass `?includeDisabled=false` to
-hide them. Because rows are not physically removed, the `RESTRICT`/`CASCADE`
-behaviors are a safety net for manual database operations rather than the
-normal path.
+disabled), preserves history, and keeps unique identifiers reserved. The
+frontend does not expose a catalog delete action; use **Disable/Enable** on the
+list screens (or the `PATCH .../enabled` endpoint) instead. The `DELETE` endpoints
+remain available to API clients and behave as soft deletes. List endpoints
+include disabled rows by default; pass `?includeDisabled=false` to hide them.
+Because rows are not physically removed, the `RESTRICT`/`CASCADE` behaviors are
+a safety net for manual database operations rather than the normal path.
 
 **Lookup indexes** (non-unique) support filtering and sorting:
 `IX_Customer_Name`, `IX_Customer_Enabled`, `IX_Customer_Updated`,
@@ -304,14 +414,14 @@ dotnet ef migrations script --idempotent --output ..\..\Database\schema.sql
 | Method | Route | Description |
 | --- | --- | --- |
 | GET/POST | `/api/customers` | List / create customers |
-| GET/PUT/DELETE | `/api/customers/{id}` | Read / update / soft-delete |
-| PATCH | `/api/customers/{id}/enabled` | Enable or disable |
+| GET/PUT/DELETE | `/api/customers/{id}` | Read / update / soft-delete (API only) |
+| PATCH | `/api/customers/{id}/enabled` | Enable or disable (used by the UI) |
 | GET/POST | `/api/rawmaterials` | List / create raw materials |
-| GET/PUT/DELETE | `/api/rawmaterials/{id}` | Read / update / soft-delete |
-| PATCH | `/api/rawmaterials/{id}/enabled` | Enable or disable |
+| GET/PUT/DELETE | `/api/rawmaterials/{id}` | Read / update / soft-delete (API only) |
+| PATCH | `/api/rawmaterials/{id}/enabled` | Enable or disable (used by the UI) |
 | GET/POST | `/api/wip` | List / create WIP |
-| GET/PUT/DELETE | `/api/wip/{id}` | Read / update / soft-delete |
-| PATCH | `/api/wip/{id}/enabled` | Enable or disable |
+| GET/PUT/DELETE | `/api/wip/{id}` | Read / update / soft-delete (API only) |
+| PATCH | `/api/wip/{id}/enabled` | Enable or disable (used by the UI) |
 | GET/POST | `/api/wip/{id}/materials` | List / assign materials |
 | DELETE | `/api/wip/{id}/materials/{assignmentId}` | Remove assignment and restore stock |
 

@@ -1,7 +1,12 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'customers' },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent)
+  },
   {
     path: 'customers',
     loadComponent: () =>
@@ -55,5 +60,5 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/wip/wip-materials.component').then((m) => m.WipMaterialsComponent)
   },
-  { path: '**', redirectTo: 'customers' }
+  { path: '**', redirectTo: '' }
 ];

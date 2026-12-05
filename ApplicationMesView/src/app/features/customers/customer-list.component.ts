@@ -60,26 +60,4 @@ export class CustomerListComponent implements OnInit {
       }
     });
   }
-
-  remove(customer: Customer): void {
-    if (!window.confirm(`Disable customer '${customer.name}'?`)) {
-      return;
-    }
-
-    this.busyId.set(customer.id);
-    this.error.set(null);
-    this.success.set(null);
-
-    this.customerService.delete(customer.id).subscribe({
-      next: () => {
-        this.success.set(`Customer '${customer.name}' disabled.`);
-        this.busyId.set(null);
-        this.load();
-      },
-      error: (error: unknown) => {
-        this.error.set(extractErrorMessage(error));
-        this.busyId.set(null);
-      }
-    });
-  }
 }

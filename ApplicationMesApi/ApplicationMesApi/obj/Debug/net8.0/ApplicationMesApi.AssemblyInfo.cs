@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ApplicationMesApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e43e6721e3f63bb21bc6d3d12b5e09cf3bfa8b83")]
 [assembly: System.Reflection.AssemblyProductAttribute("ApplicationMesApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ApplicationMesApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

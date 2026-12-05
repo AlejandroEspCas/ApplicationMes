@@ -54,7 +54,8 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<MesDbContext>();
     await dbContext.Database.MigrateAsync();
-    await DbSeeder.SeedAsync(dbContext);
+    // Uncomment this line to get dummy examples.
+    // await DbSeeder.SeedAsync(dbContext); 
 }
 else
 {

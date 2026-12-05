@@ -134,3 +134,4 @@ C:\Users\alexe\OneDrive\Documents\FullApplications\ApplicationMES\ApplicationMes
 C:\Users\alexe\OneDrive\Documents\FullApplications\ApplicationMES\ApplicationMesApi\ApplicationMesApi\obj\Debug\net8.0\ApplicationMesApi.pdb
 C:\Users\alexe\OneDrive\Documents\FullApplications\ApplicationMES\ApplicationMesApi\ApplicationMesApi\obj\Debug\net8.0\ApplicationMesApi.genruntimeconfig.cache
 C:\Users\alexe\OneDrive\Documents\FullApplications\ApplicationMES\ApplicationMesApi\ApplicationMesApi\obj\Debug\net8.0\ref\ApplicationMesApi.dll
+C:\Users\alexe\OneDrive\Documents\FullApplications\ApplicationMes\ApplicationMesApi\ApplicationMesApi\obj\Debug\net8.0\ApplicationMesApi.sourcelink.json

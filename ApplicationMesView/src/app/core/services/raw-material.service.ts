@@ -27,8 +27,4 @@ export class RawMaterialService {
   setEnabled(id: number, enabled: boolean): Observable<RawMaterial> {
     return this.http.patch<RawMaterial>(`${this.baseUrl}/${id}/enabled`, { enabled });
   }
-
-  delete(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
-  }
 }

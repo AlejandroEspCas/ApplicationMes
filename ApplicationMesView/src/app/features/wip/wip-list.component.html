@@ -93,20 +93,11 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-secondary me-1"
+                  class="btn btn-sm btn-outline-secondary"
                   [disabled]="busyId() === wip.id"
                   (click)="toggleEnabled(wip)"
                 >
                   {{ wip.enabled ? 'Disable' : 'Enable' }}
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-sm btn-outline-danger"
-                  [disabled]="busyId() === wip.id || !wip.enabled"
-                  (click)="remove(wip)"
-                  title="Disable WIP"
-                >
-                  <i class="bi bi-trash"></i>
                 </button>
               </td>
             </tr>

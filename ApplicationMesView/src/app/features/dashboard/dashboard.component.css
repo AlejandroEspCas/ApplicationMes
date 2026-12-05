@@ -1,0 +1,25 @@
+.metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  font-size: 1.35rem;
+}
+
+.metric-value {
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.chart-box {
+  position: relative;
+  height: 260px;
+}
+
+.chart-box-lg {
+  height: 300px;
+}

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "xdI+lu7iDFc=",
+  "dgSpecHash": "BSLXQ5uDczs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMES\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
+  "projectFilePath": "C:\\Users\\alexe\\OneDrive\\Documents\\FullApplications\\ApplicationMes\\ApplicationMesApi\\ApplicationMesApi\\ApplicationMesApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\alexe\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\alexe\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",

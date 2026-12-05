@@ -71,20 +71,11 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-secondary me-1"
+                  class="btn btn-sm btn-outline-secondary"
                   [disabled]="busyId() === customer.id"
                   (click)="toggleEnabled(customer)"
                 >
                   {{ customer.enabled ? 'Disable' : 'Enable' }}
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-sm btn-outline-danger"
-                  [disabled]="busyId() === customer.id || !customer.enabled"
-                  (click)="remove(customer)"
-                  title="Disable customer"
-                >
-                  <i class="bi bi-trash"></i>
                 </button>
               </td>
             </tr>
