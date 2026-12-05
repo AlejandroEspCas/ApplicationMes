@@ -1,0 +1,184 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 page-title mb-1">Assign Materials</h1>
+    @if (wip(); as wipData) {
+      <p class="text-muted mb-0">
+        {{ wipData.serialNumber }} · {{ wipData.workOrder }} · {{ wipData.customerName }} ·
+        {{ wipData.partNumber }}
+      </p>
+    }
+  </div>
+  <a class="btn btn-outline-secondary" routerLink="/wip">
+    <i class="bi bi-arrow-left me-1"></i>Back to WIP
+  </a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>{{ error() }}
+  </div>
+}
+
+@if (success()) {
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle me-2"></i>{{ success() }}
+  </div>
+}
+
+@if (loading()) {
+  <div class="card shadow-sm">
+    <div class="card-body text-center py-5">
+      <span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading materials...
+    </div>
+  </div>
+} @else {
+  @if (wip(); as wipData) {
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold">Assign Raw Material</div>
+          <div class="card-body">
+            <form [formGroup]="form" (ngSubmit)="assign()" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="rawMaterialId">Raw Material</label>
+                <select
+                  id="rawMaterialId"
+                  class="form-select"
+                  formControlName="rawMaterialId"
+                  [class.is-invalid]="form.controls.rawMaterialId.touched && form.controls.rawMaterialId.invalid"
+                >
+                  <option [ngValue]="0" disabled>Select a raw material</option>
+                  @for (material of rawMaterials(); track material.id) {
+                    <option [ngValue]="material.id">
+                      {{ material.partNumber }} — {{ material.description }} ({{
+                        material.onHandQty | number: '1.0-2'
+                      }}
+                      {{ material.unitOfMeasure }} on hand)
+                    </option>
+                  }
+                </select>
+                @if (form.controls.rawMaterialId.touched && form.controls.rawMaterialId.invalid) {
+                  <div class="invalid-feedback d-block">Select a raw material.</div>
+                }
+              </div>
+
+              @if (selectedMaterial(); as material) {
+                <div class="alert alert-info py-2">
+                  <i class="bi bi-box-seam me-1"></i>
+                  On hand:
+                  <strong>{{ material.onHandQty | number: '1.0-2' }} {{ material.unitOfMeasure }}</strong>
+                </div>
+              }
+
+              <div class="mb-3">
+                <label class="form-label" for="quantityUsed">Quantity Used</label>
+                <input
+                  id="quantityUsed"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  class="form-control"
+                  formControlName="quantityUsed"
+                  [class.is-invalid]="form.controls.quantityUsed.touched && form.controls.quantityUsed.invalid"
+                  [max]="selectedMaterial()?.onHandQty ?? null"
+                />
+                @if (form.controls.quantityUsed.touched && form.controls.quantityUsed.invalid) {
+                  <div class="invalid-feedback d-block">
+                    @if (form.controls.quantityUsed.errors?.['required']) {
+                      Quantity is required.
+                    }
+                    @if (form.controls.quantityUsed.errors?.['min']) {
+                      Quantity must be greater than zero.
+                    }
+                  </div>
+                }
+                @if (
+                  selectedMaterial();
+                  as material
+                ) {
+                  @if (form.controls.quantityUsed.value > material.onHandQty) {
+                    <div class="text-danger small mt-1">
+                      Quantity exceeds the available stock of
+                      {{ material.onHandQty | number: '1.0-2' }} {{ material.unitOfMeasure }}.
+                    </div>
+                  }
+                }
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary w-100"
+                [disabled]="assigning() || !wipData.enabled"
+              >
+                @if (assigning()) {
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                }
+                <i class="bi bi-plus-circle me-1"></i>Assign Material
+              </button>
+
+              @if (!wipData.enabled) {
+                <div class="form-text text-danger mt-2">
+                  This WIP is disabled; materials cannot be assigned.
+                </div>
+              }
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+            <span>Assigned Materials</span>
+            <span class="badge text-bg-light border">{{ materials().length }}</span>
+          </div>
+
+          @if (materials().length === 0) {
+            <div class="card-body text-center text-muted py-5">
+              No materials assigned to this WIP yet.
+            </div>
+          } @else {
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Part Number</th>
+                    <th>Description</th>
+                    <th class="text-end">Quantity Used</th>
+                    <th>UoM</th>
+                    <th class="text-end">Current Stock</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (assignment of materials(); track assignment.id) {
+                    <tr>
+                      <td class="fw-semibold">{{ assignment.partNumber }}</td>
+                      <td>{{ assignment.description }}</td>
+                      <td class="text-end">{{ assignment.quantityUsed | number: '1.0-2' }}</td>
+                      <td>{{ assignment.unitOfMeasure }}</td>
+                      <td class="text-end">{{ assignment.onHandQty | number: '1.0-2' }}</td>
+                      <td class="text-end">
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-danger"
+                          [disabled]="removingId() === assignment.id"
+                          (click)="remove(assignment)"
+                        >
+                          @if (removingId() === assignment.id) {
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                          }
+                          <i class="bi bi-x-circle me-1"></i>Remove
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+}

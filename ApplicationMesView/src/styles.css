@@ -1,0 +1,19 @@
+body {
+  background-color: #f6f8fb;
+}
+
+.page-title {
+  font-weight: 600;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.card {
+  border: 0;
+}

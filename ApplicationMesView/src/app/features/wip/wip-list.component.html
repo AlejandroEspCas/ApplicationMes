@@ -1,0 +1,118 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 page-title mb-1">Work In Progress</h1>
+    <p class="text-muted mb-0">Track WIP records and assign raw materials to them.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/wip/new">
+    <i class="bi bi-plus-lg me-1"></i>New WIP
+  </a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>{{ error() }}
+  </div>
+}
+
+@if (success()) {
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle me-2"></i>{{ success() }}
+  </div>
+}
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Serial Number</th>
+          <th>Work Order</th>
+          <th>Customer</th>
+          <th>Part Number</th>
+          <th>Operation</th>
+          <th>Status</th>
+          <th>Enabled</th>
+          <th>Updated</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td colspan="9" class="text-center py-4">
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading WIP
+              records...
+            </td>
+          </tr>
+        } @else if (wips().length === 0) {
+          <tr>
+            <td colspan="9" class="text-center text-muted py-4">No WIP records found.</td>
+          </tr>
+        } @else {
+          @for (wip of wips(); track wip.id) {
+            <tr>
+              <td class="fw-semibold">{{ wip.serialNumber }}</td>
+              <td>{{ wip.workOrder }}</td>
+              <td>{{ wip.customerName }}</td>
+              <td>{{ wip.partNumber }}</td>
+              <td>{{ wip.operation }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.text-bg-primary]="wip.status === 'In Process'"
+                  [class.text-bg-warning]="wip.status === 'On Hold'"
+                  [class.text-bg-success]="wip.status === 'Completed'"
+                >
+                  {{ wip.status }}
+                </span>
+              </td>
+              <td>
+                <span
+                  class="badge"
+                  [class.text-bg-success]="wip.enabled"
+                  [class.text-bg-secondary]="!wip.enabled"
+                >
+                  {{ wip.enabled ? 'Enabled' : 'Disabled' }}
+                </span>
+              </td>
+              <td class="text-nowrap">{{ wip.updated | date: 'medium' }}</td>
+              <td class="text-end text-nowrap">
+                <a
+                  class="btn btn-sm btn-outline-success me-1"
+                  [routerLink]="['/wip', wip.id, 'materials']"
+                  title="Manage materials"
+                >
+                  <i class="bi bi-boxes"></i>
+                </a>
+                <a
+                  class="btn btn-sm btn-outline-primary me-1"
+                  [routerLink]="['/wip', wip.id, 'edit']"
+                  title="Edit"
+                >
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary me-1"
+                  [disabled]="busyId() === wip.id"
+                  (click)="toggleEnabled(wip)"
+                >
+                  {{ wip.enabled ? 'Disable' : 'Enable' }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  [disabled]="busyId() === wip.id || !wip.enabled"
+                  (click)="remove(wip)"
+                  title="Disable WIP"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

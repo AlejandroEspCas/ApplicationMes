@@ -1,0 +1,141 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 page-title mb-1">{{ isEdit() ? 'Edit WIP' : 'New WIP' }}</h1>
+    <p class="text-muted mb-0">Serial number must be unique.</p>
+  </div>
+  <a class="btn btn-outline-secondary" routerLink="/wip">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>{{ error() }}
+  </div>
+}
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    @if (loading()) {
+      <div class="text-center py-4">
+        <span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading WIP...
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="serialNumber">Serial Number</label>
+            <input
+              id="serialNumber"
+              type="text"
+              class="form-control"
+              formControlName="serialNumber"
+              [class.is-invalid]="form.controls.serialNumber.touched && form.controls.serialNumber.invalid"
+            />
+            @if (form.controls.serialNumber.touched && form.controls.serialNumber.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.serialNumber.errors?.['required']) {
+                  Serial number is required.
+                }
+                @if (form.controls.serialNumber.errors?.['maxlength']) {
+                  Serial number cannot exceed 50 characters.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="workOrder">Work Order</label>
+            <input
+              id="workOrder"
+              type="text"
+              class="form-control"
+              formControlName="workOrder"
+              [class.is-invalid]="form.controls.workOrder.touched && form.controls.workOrder.invalid"
+            />
+            @if (form.controls.workOrder.touched && form.controls.workOrder.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.workOrder.errors?.['required']) {
+                  Work order is required.
+                }
+                @if (form.controls.workOrder.errors?.['maxlength']) {
+                  Work order cannot exceed 50 characters.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="customerId">Customer</label>
+            <select
+              id="customerId"
+              class="form-select"
+              formControlName="customerId"
+              [class.is-invalid]="form.controls.customerId.touched && form.controls.customerId.invalid"
+            >
+              <option [ngValue]="0" disabled>Select a customer</option>
+              @for (customer of customers(); track customer.id) {
+                <option [ngValue]="customer.id">
+                  {{ customer.name }} ({{ customer.customerCode }})
+                  {{ customer.enabled ? '' : ' — disabled' }}
+                </option>
+              }
+            </select>
+            @if (form.controls.customerId.touched && form.controls.customerId.invalid) {
+              <div class="invalid-feedback d-block">Customer is required.</div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="partNumber">Part Number</label>
+            <input
+              id="partNumber"
+              type="text"
+              class="form-control"
+              formControlName="partNumber"
+              [class.is-invalid]="form.controls.partNumber.touched && form.controls.partNumber.invalid"
+            />
+            @if (form.controls.partNumber.touched && form.controls.partNumber.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.partNumber.errors?.['required']) {
+                  Part number is required.
+                }
+                @if (form.controls.partNumber.errors?.['maxlength']) {
+                  Part number cannot exceed 50 characters.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="operation">Operation</label>
+            <select id="operation" class="form-select" formControlName="operation">
+              @for (operation of operationOptions; track operation) {
+                <option [value]="operation">{{ operation }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="status">Status</label>
+            <select id="status" class="form-select" formControlName="status">
+              @for (status of statusOptions; track status) {
+                <option [value]="status">{{ status }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+            }
+            {{ isEdit() ? 'Save Changes' : 'Create WIP' }}
+          </button>
+          <a class="btn btn-outline-secondary" routerLink="/wip">Cancel</a>
+        </div>
+      </form>
+    }
+  </div>
+</div>

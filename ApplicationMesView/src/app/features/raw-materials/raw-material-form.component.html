@@ -1,0 +1,116 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 page-title mb-1">
+      {{ isEdit() ? 'Edit Raw Material' : 'New Raw Material' }}
+    </h1>
+    <p class="text-muted mb-0">Part number must be unique. Quantity cannot be negative.</p>
+  </div>
+  <a class="btn btn-outline-secondary" routerLink="/raw-materials">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>{{ error() }}
+  </div>
+}
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    @if (loading()) {
+      <div class="text-center py-4">
+        <span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading raw
+        material...
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="partNumber">Part Number</label>
+            <input
+              id="partNumber"
+              type="text"
+              class="form-control"
+              formControlName="partNumber"
+              [class.is-invalid]="form.controls.partNumber.touched && form.controls.partNumber.invalid"
+            />
+            @if (form.controls.partNumber.touched && form.controls.partNumber.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.partNumber.errors?.['required']) {
+                  Part number is required.
+                }
+                @if (form.controls.partNumber.errors?.['maxlength']) {
+                  Part number cannot exceed 50 characters.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="description">Description</label>
+            <input
+              id="description"
+              type="text"
+              class="form-control"
+              formControlName="description"
+              [class.is-invalid]="form.controls.description.touched && form.controls.description.invalid"
+            />
+            @if (form.controls.description.touched && form.controls.description.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.description.errors?.['required']) {
+                  Description is required.
+                }
+                @if (form.controls.description.errors?.['maxlength']) {
+                  Description cannot exceed 200 characters.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="onHandQty">On Hand Quantity</label>
+            <input
+              id="onHandQty"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="onHandQty"
+              [class.is-invalid]="form.controls.onHandQty.touched && form.controls.onHandQty.invalid"
+            />
+            @if (form.controls.onHandQty.touched && form.controls.onHandQty.invalid) {
+              <div class="invalid-feedback d-block">
+                @if (form.controls.onHandQty.errors?.['required']) {
+                  On-hand quantity is required.
+                }
+                @if (form.controls.onHandQty.errors?.['min']) {
+                  On-hand quantity cannot be negative.
+                }
+              </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="unitOfMeasure">Unit of Measure</label>
+            <select id="unitOfMeasure" class="form-select" formControlName="unitOfMeasure">
+              @for (unit of unitOfMeasureOptions; track unit) {
+                <option [value]="unit">{{ unit }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+            }
+            {{ isEdit() ? 'Save Changes' : 'Create Raw Material' }}
+          </button>
+          <a class="btn btn-outline-secondary" routerLink="/raw-materials">Cancel</a>
+        </div>
+      </form>
+    }
+  </div>
+</div>
